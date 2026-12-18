@@ -9,9 +9,14 @@ on:
       - '.gitignore'
       - 'LICENSE'
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Upstream Sync"]
+    types: [completed]
+    branches: [main]
 
 jobs:
   check:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     outputs:
       should_deploy: ${{ steps.decide.outputs.should_deploy }}
